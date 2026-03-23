@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Flowmatic AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #050510;
+      color: #ffffff;
+      font-family: 'Arial', sans-serif;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 64px;
+      border-bottom: 1px solid #1a1a2e;
+      position: sticky;
+      top: 0;
+      background-color: #050510;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #7c3aed;
+      letter-spacing: 1px;
+    }
+
+    .logo span { color: #ffffff; }
+
+    .nav-links a {
+      color: #aaaaaa;
+      text-decoration: none;
+      margin-left: 32px;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: #ffffff; }
+
+    .nav-cta {
+      background-color: #7c3aed;
+      color: #ffffff;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 32px;
+    }
+
+    .nav-cta:hover { background-color: #6d28d9; }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px;
+    }
+
+    .hero-badge {
+      background-color: #1a1a2e;
+      border: 1px solid #7c3aed;
+      color: #a78bfa;
+      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.15;
+      max-width: 800px;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #888888;
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .hero-butonlar { display: flex; gap: 16px; }
+
+    .buton-mor {
+      background-color: #7c3aed;
+      color: #ffffff;
+      padding: 16px 36px;
+      border: none;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .buton-mor:hover { background-color: #6d28d9; }
+
+    .buton-seffaf {
+      background-color: transparent;
+      color: #ffffff;
+      padding: 16px 36px;
+      border: 1px solid #2a2a4a;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .buton-seffaf:hover { border-color: #7c3aed; }
+
+    /* ÖZELLİKLER */
+    .ozellikler {
+      padding: 100px 64px;
+      text-align: center;
+      border-top: 1px solid #1a1a2e;
+    }
+
+    .bolum-baslik {
+      margin-bottom: 64px;
+    }
+
+    .bolum-ust {
+      color: #7c3aed;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .bolum-baslik h2 { font-size: 40px; }
+
+    .ozellik-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .ozellik-kart {
+      background-color: #0d0d1a;
+      border: 1px solid #1a1a2e;
+      border-radius: 12px;
+      padding: 32px;
+      text-align: left;
+    }
+
+    .ozellik-kart:hover { border-color: #7c3aed; }
+
+    .ozellik-ikon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .ozellik-kart h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .ozellik-kart p {
+      font-size: 14px;
+      color: #666688;
+      line-height: 1.7;
+    }
+
+    /* FİYATLANDIRMA */
+    .fiyat {
+      padding: 100px 64px;
+      text-align: center;
+      border-top: 1px solid #1a1a2e;
+    }
+
+    .fiyat-grid {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 64px;
+    }
+
+    .fiyat-kart {
+      background-color: #0d0d1a;
+      border: 1px solid #1a1a2e;
+      border-radius: 16px;
+      padding: 40px 32px;
+      width: 280px;
+      text-align: left;
+    }
+
+    .fiyat-kart.populer {
+      border-color: #7c3aed;
+      position: relative;
+    }
+
+    .populer-etiket {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #7c3aed;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .fiyat-kart h3 {
+      font-size: 16px;
+      color: #aaaaaa;
+      margin-bottom: 16px;
+    }
+
+    .fiyat-rakam {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .fiyat-rakam span {
+      font-size: 16px;
+      color: #666688;
+      font-weight: normal;
+    }
+
+    .fiyat-aciklama {
+      font-size: 13px;
+      color: #666688;
+      margin-bottom: 32px;
+    }
+
+    .fiyat-liste {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .fiyat-liste li {
+      font-size: 14px;
+      color: #aaaaaa;
+      padding: 8px 0;
+      border-bottom: 1px solid #1a1a2e;
+    }
+
+    .fiyat-liste li::before {
+      content: "✓ ";
+      color: #7c3aed;
+    }
+
+    .fiyat-buton {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #2a2a4a;
+      background: transparent;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .fiyat-buton:hover { border-color: #7c3aed; }
+
+    .fiyat-buton.dolu {
+      background-color: #7c3aed;
+      border-color: #7c3aed;
+    }
+
+    .fiyat-buton.dolu:hover { background-color: #6d28d9; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #333355;
+      font-size: 13px;
+      border-top: 1px solid #1a1a2e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Flow<span>matic</span></div>
+    <div class="nav-links">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#fiyat">Fiyatlandırma</a>
+      <a href="#iletisim">İletişim</a>
+      <button class="nav-cta" onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'})">Ücretsiz Başla</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🚀 Yapay Zeka Destekli Otomasyon</div>
+    <h1>İş Süreçlerini <span>Otomatikleştir</span>, Zamana Kazan</h1>
+    <p>Flowmatic ile tekrarlayan görevleri yapay zeka ile otomatikleştir. Kurulum yok, kod yok, sadece sonuç.</p>
+    <div class="hero-butonlar">
+      <button class="buton-mor" onclick="document.getElementById('fiyat').scrollIntoView({behavior:'smooth'})">Planları Gör</button>
+      <button class="buton-seffaf" onclick="document.getElementById('ozellikler').scrollIntoView({behavior:'smooth'})">Nasıl Çalışır?</button>
+    </div>
+  </section>
+
+  <!-- ÖZELLİKLER -->
+  <section class="ozellikler" id="ozellikler">
+    <div class="bolum-baslik">
+      <p class="bolum-ust">Neden Flowmatic</p>
+      <h2>Her Şey Dahil</h2>
+    </div>
+    <div class="ozellik-grid">
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">🤖</div>
+        <h3>AI Destekli Akışlar</h3>
+        <p>GPT ve Claude ile entegre akışlar kur. Verilerini analiz et, otomatik karar al.</p>
+      </div>
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">⚡</div>
+        <h3>Anında Entegrasyon</h3>
+        <p>WhatsApp, Gmail, Sheets, Notion ve 200+ uygulama ile tek tıkla bağlan.</p>
+      </div>
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">📊</div>
+        <h3>Canlı Raporlama</h3>
+        <p>Tüm akışlarını tek panelden izle. Hataları anında gör, müdahale et.</p>
+      </div>
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">🔒</div>
+        <h3>Güvenli Altyapı</h3>
+        <p>Verilerini şifreli kanallarla ilet. GDPR uyumlu, Türkiye sunucusu seçeneği.</p>
+      </div>
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">🎯</div>
+        <h3>Hazır Şablonlar</h3>
+        <p>50+ sektöre özel şablon ile dakikalar içinde başla. Özelleştir ve yayınla.</p>
+      </div>
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">💬</div>
+        <h3>Türkçe Destek</h3>
+        <p>7/24 Türkçe teknik destek. Onboarding, kurulum ve optimizasyon desteği.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FİYATLANDIRMA -->
+  <section class="fiyat" id="fiyat">
+    <div class="bolum-baslik">
+      <p class="bolum-ust">Fiyatlandırma</p>
+      <h2>Sana Uygun Planı Seç</h2>
+    </div>
+    <div class="fiyat-grid">
+      <div class="fiyat-kart">
+        <h3>Başlangıç</h3>
+        <div class="fiyat-rakam">₺0 <span>/ay</span></div>
+        <p class="fiyat-aciklama">Küçük projeler için ideal</p>
+        <ul class="fiyat-liste">
+          <li>5 aktif akış</li>
+          <li>1.000 işlem/ay</li>
+          <li>Temel entegrasyonlar</li>
+          <li>Topluluk desteği</li>
+        </ul>
+        <button class="fiyat-buton">Ücretsiz Başla</button>
+      </div>
+      <div class="fiyat-kart populer">
+        <div class="populer-etiket">⭐ En Popüler</div>
+        <h3>Profesyonel</h3>
+        <div class="fiyat-rakam">₺490 <span>/ay</span></div>
+        <p class="fiyat-aciklama">Büyüyen işletmeler için</p>
+        <ul class="fiyat-liste">
+          <li>Sınırsız akış</li>
+          <li>50.000 işlem/ay</li>
+          <li>Tüm entegrasyonlar</li>
+          <li>Öncelikli destek</li>
+        </ul>
+        <button class="fiyat-buton dolu">Hemen Başla</button>
+      </div>
+      <div class="fiyat-kart">
+        <h3>Kurumsal</h3>
+        <div class="fiyat-rakam">₺990 <span>/ay</span></div>
+        <p class="fiyat-aciklama">Büyük ekipler için</p>
+        <ul class="fiyat-liste">
+          <li>Sınırsız her şey</li>
+          <li>Özel sunucu</li>
+          <li>SLA garantisi</li>
+          <li>Dedike destek</li>
+        </ul>
+        <button class="fiyat-buton">İletişime Geç</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section style="padding:100px 64px; text-align:center; border-top:1px solid #1a1a2e;" id="iletisim">
+    <p class="bolum-ust">Başlayalım</p>
+    <h2 style="font-size:40px; margin-bottom:12px;">Ücretsiz Demo Al</h2>
+    <p style="color:#666688; margin-bottom:48px;">Sana özel bir demo hazırlayalım.</p>
+    <div style="display:flex; flex-direction:column; gap:16px; max-width:440px; margin:0 auto;">
+      <input id="isim" type="text" placeholder="Adınız" style="background:#0d0d1a; border:1px solid #1a1a2e; color:#fff; padding:14px 16px; border-radius:8px; font-size:15px; outline:none;">
+      <input id="email" type="email" placeholder="E-posta" style="background:#0d0d1a; border:1px solid #1a1a2e; color:#fff; padding:14px 16px; border-radius:8px; font-size:15px; outline:none;">
+      <button onclick="formuGonder()" style="background:#7c3aed; color:#fff; padding:16px; border:none; border-radius:8px; font-size:15px; font-weight:bold; cursor:pointer;">Demo Talep Et</button>
+      <p id="basari" style="display:none; color:#a78bfa;">✅ Talebiniz alındı! En kısa sürede dönüş yapacağız.</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Flowmatic AI · Tüm hakları saklıdır.
+  </footer>
+
+  <script>
+    function formuGonder() {
+      const isim = document.getElementById('isim').value;
+      const email = document.getElementById('email').value;
+      if (isim === '' || email === '') {
+        alert('Lütfen tüm alanları doldurun.');
+        return;
+      }
+      document.getElementById('basari').style.display = 'block';
+      document.getElementById('isim').value = '';
+      document.getElementById('email').value = '';
+    }
+  </script>
+
+</body>
+</html>
